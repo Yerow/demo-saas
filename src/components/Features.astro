@@ -1,0 +1,270 @@
+---
+import TimelineMockup from './mockups/TimelineMockup.astro';
+import AutomationMockup from './mockups/AutomationMockup.astro';
+import DashboardMockup from './mockups/DashboardMockup.astro';
+---
+
+<section id="features" class="section-padding">
+  <div class="container">
+    <!-- Section header -->
+    <div class="features-header">
+      <span class="section-label">Features</span>
+      <h2 class="section-title">Everything you need to ship faster</h2>
+      <p class="section-subtitle">Powerful tools that streamline your workflow, automate the busywork, and give your team the clarity to move fast.</p>
+    </div>
+
+    <!-- Block 1: Timeline View (text left, mockup right) -->
+    <div class="feature-block">
+      <div class="feature-text gsap-hidden">
+        <div class="feature-icon icon-calendar" aria-hidden="true">
+          <div class="calendar-top"></div>
+          <div class="calendar-line"></div>
+          <div class="calendar-line"></div>
+        </div>
+        <h3 class="feature-title">Timeline View</h3>
+        <p class="feature-description">Plan sprints and track milestones with interactive Gantt charts. Drag to reschedule, set dependencies, and never miss a deadline.</p>
+        <a href="#" class="feature-link">Learn more &rarr;</a>
+      </div>
+      <div class="feature-mockup gsap-hidden">
+        <TimelineMockup />
+      </div>
+    </div>
+
+    <!-- Block 2: Smart Automations (mockup left, text right) -->
+    <div class="feature-block feature-block--reversed">
+      <div class="feature-text gsap-hidden">
+        <div class="feature-icon icon-lightning" aria-hidden="true">
+          <span class="lightning-bolt">&#9889;</span>
+        </div>
+        <h3 class="feature-title">Smart Automations</h3>
+        <p class="feature-description">Automate repetitive tasks with visual workflows. Move cards, assign members, send notifications — all on autopilot.</p>
+        <a href="#" class="feature-link">Learn more &rarr;</a>
+      </div>
+      <div class="feature-mockup gsap-hidden">
+        <AutomationMockup />
+      </div>
+    </div>
+
+    <!-- Block 3: Real-time Dashboard (text left, mockup right) -->
+    <div class="feature-block">
+      <div class="feature-text gsap-hidden">
+        <div class="feature-icon icon-chart" aria-hidden="true">
+          <div class="chart-bar chart-bar--1"></div>
+          <div class="chart-bar chart-bar--2"></div>
+          <div class="chart-bar chart-bar--3"></div>
+        </div>
+        <h3 class="feature-title">Real-time Dashboard</h3>
+        <p class="feature-description">Track velocity, burndown, and team performance with live charts. Make data-driven decisions at a glance.</p>
+        <a href="#" class="feature-link">Learn more &rarr;</a>
+      </div>
+      <div class="feature-mockup gsap-hidden">
+        <DashboardMockup />
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  /* Section header */
+  .features-header {
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-bottom: clamp(48px, 6vw, 80px);
+  }
+
+  /* Feature block grid */
+  .feature-block {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: clamp(32px, 5vw, 64px);
+    align-items: center;
+    margin-bottom: clamp(64px, 8vw, 100px);
+  }
+
+  .feature-block:last-child {
+    margin-bottom: 0;
+  }
+
+  /* Reversed layout: mockup left, text right */
+  .feature-block--reversed .feature-text {
+    order: 2;
+  }
+
+  .feature-block--reversed .feature-mockup {
+    order: 1;
+  }
+
+  /* Feature text */
+  .feature-text {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .feature-title {
+    font-size: var(--text-3xl);
+    font-weight: 800;
+    color: var(--color-text);
+  }
+
+  .feature-description {
+    font-size: var(--text-lg);
+    color: var(--color-text-secondary);
+    line-height: 1.7;
+    max-width: 480px;
+  }
+
+  .feature-link {
+    font-family: var(--font-heading);
+    font-size: var(--text-sm);
+    font-weight: 700;
+    color: var(--color-accent);
+    transition: color var(--transition-fast);
+    display: inline-block;
+    margin-top: 4px;
+  }
+
+  .feature-link:hover {
+    color: var(--color-accent-hover);
+  }
+
+  /* Feature icons */
+  .feature-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: var(--radius-md);
+    background: var(--color-accent-light);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 4px;
+  }
+
+  /* Calendar icon */
+  .icon-calendar {
+    flex-direction: column;
+    gap: 3px;
+    padding: 10px;
+  }
+
+  .calendar-top {
+    width: 20px;
+    height: 3px;
+    background: var(--color-accent);
+    border-radius: 1px;
+  }
+
+  .calendar-line {
+    width: 20px;
+    height: 2px;
+    background: var(--color-accent);
+    border-radius: 1px;
+    opacity: 0.5;
+  }
+
+  /* Lightning icon */
+  .icon-lightning {
+    font-size: 20px;
+    line-height: 1;
+  }
+
+  .lightning-bolt {
+    color: var(--color-accent);
+    filter: saturate(1.2);
+  }
+
+  /* Chart icon */
+  .icon-chart {
+    gap: 3px;
+    align-items: flex-end;
+    padding: 10px;
+  }
+
+  .chart-bar {
+    width: 5px;
+    border-radius: 2px 2px 0 0;
+    background: var(--color-accent);
+  }
+
+  .chart-bar--1 {
+    height: 10px;
+    opacity: 0.5;
+  }
+
+  .chart-bar--2 {
+    height: 18px;
+    opacity: 0.75;
+  }
+
+  .chart-bar--3 {
+    height: 14px;
+  }
+
+  /* Mockup container */
+  .feature-mockup {
+    width: 100%;
+  }
+
+  /* Responsive */
+  @media (max-width: 768px) {
+    .feature-block {
+      grid-template-columns: 1fr;
+      gap: 32px;
+    }
+
+    .feature-block--reversed .feature-text {
+      order: 1;
+    }
+
+    .feature-block--reversed .feature-mockup {
+      order: 2;
+    }
+
+    .feature-description {
+      max-width: 100%;
+    }
+  }
+</style>
+
+<script>
+  import gsap from 'gsap';
+  import { ScrollTrigger } from 'gsap/ScrollTrigger';
+  gsap.registerPlugin(ScrollTrigger);
+
+  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!prefersReducedMotion) {
+    const section = document.getElementById('features');
+    if (section) {
+      const hiddenEls = section.querySelectorAll('.gsap-hidden');
+      gsap.set(hiddenEls, { opacity: 0, y: 40 });
+      ScrollTrigger.batch(hiddenEls, {
+        onEnter: (batch) => {
+          gsap.to(batch, {
+            y: 0,
+            opacity: 1,
+            duration: 0.8,
+            ease: 'power2.out',
+            stagger: 0.12,
+          });
+        },
+        start: 'top 85%',
+        once: true,
+      });
+
+      const mockups = section.querySelectorAll('.feature-mockup');
+      mockups.forEach((mockup) => {
+        gsap.to(mockup, {
+          y: -20,
+          scrollTrigger: {
+            trigger: mockup,
+            start: 'top bottom',
+            end: 'bottom top',
+            scrub: 1,
+          },
+        });
+      });
+    }
+  }
+</script>

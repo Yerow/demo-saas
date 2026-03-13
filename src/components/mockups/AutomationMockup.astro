@@ -1,0 +1,200 @@
+---
+---
+
+<div class="automation-mockup">
+  <div class="flow">
+    <!-- Trigger -->
+    <div class="node trigger">
+      <div class="node-label">Trigger</div>
+      <div class="node-text">When card moves to Done</div>
+    </div>
+
+    <!-- Arrow down -->
+    <div class="connector">
+      <div class="connector-line"></div>
+      <div class="connector-arrow"></div>
+    </div>
+
+    <!-- Condition -->
+    <div class="node condition">
+      <div class="node-label">Condition</div>
+      <div class="node-text">If priority = High</div>
+    </div>
+
+    <!-- Branching arrows -->
+    <div class="branch">
+      <div class="branch-left">
+        <div class="branch-connector">
+          <div class="connector-line"></div>
+          <div class="connector-arrow"></div>
+        </div>
+        <div class="node action">
+          <div class="node-label">Action</div>
+          <div class="node-text">Notify team in Slack</div>
+        </div>
+      </div>
+      <div class="branch-right">
+        <div class="branch-connector">
+          <div class="connector-line"></div>
+          <div class="connector-arrow"></div>
+        </div>
+        <div class="node action">
+          <div class="node-label">Action</div>
+          <div class="node-text">Update dashboard</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<style>
+  .automation-mockup {
+    background: var(--color-white);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-lg);
+    padding: 32px 24px;
+    display: flex;
+    justify-content: center;
+  }
+
+  .flow {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    max-width: 360px;
+  }
+
+  .node {
+    width: 100%;
+    padding: 14px 18px;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--color-border-light);
+    text-align: center;
+  }
+
+  .node-label {
+    font-family: var(--font-heading);
+    font-size: var(--text-xs);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-bottom: 4px;
+  }
+
+  .node-text {
+    font-size: var(--text-sm);
+    color: var(--color-text-secondary);
+    line-height: 1.4;
+  }
+
+  /* Node colors */
+  .node.trigger {
+    background: var(--color-accent-light);
+    border-color: var(--color-accent);
+  }
+
+  .node.trigger .node-label {
+    color: var(--color-accent);
+  }
+
+  .node.condition {
+    background: #fef3c7;
+    border-color: var(--color-warning);
+  }
+
+  .node.condition .node-label {
+    color: var(--color-warning);
+  }
+
+  .node.action {
+    background: #dcfce7;
+    border-color: var(--color-success);
+  }
+
+  .node.action .node-label {
+    color: var(--color-success);
+  }
+
+  /* Connectors */
+  .connector {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    height: 36px;
+  }
+
+  .connector-line {
+    width: 2px;
+    flex: 1;
+    background: var(--color-border);
+  }
+
+  .connector-arrow {
+    width: 0;
+    height: 0;
+    border-left: 5px solid transparent;
+    border-right: 5px solid transparent;
+    border-top: 6px solid var(--color-border);
+  }
+
+  /* Branch */
+  .branch {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    width: 100%;
+    margin-top: 0;
+  }
+
+  .branch-left,
+  .branch-right {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .branch-connector {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    height: 36px;
+  }
+
+  .branch-connector .connector-line {
+    width: 2px;
+    flex: 1;
+    background: var(--color-border);
+  }
+
+  .branch-connector .connector-arrow {
+    width: 0;
+    height: 0;
+    border-left: 5px solid transparent;
+    border-right: 5px solid transparent;
+    border-top: 6px solid var(--color-border);
+  }
+
+  .branch .node {
+    width: 100%;
+  }
+
+  @media (max-width: 768px) {
+    .automation-mockup {
+      padding: 20px 16px;
+    }
+
+    .node {
+      padding: 10px 14px;
+    }
+
+    .branch {
+      gap: 10px;
+    }
+
+    .node-text {
+      font-size: var(--text-xs);
+    }
+  }
+</style>

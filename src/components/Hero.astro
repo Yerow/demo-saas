@@ -1,0 +1,200 @@
+---
+import KanbanMockup from './mockups/KanbanMockup.astro';
+---
+
+<section id="hero" class="section-padding">
+  <div class="container">
+    <div class="hero-content">
+      <div class="hero-badge gsap-hidden">Now in public beta</div>
+
+      <h1 class="hero-title">
+        <span class="word gsap-hidden">Manage</span>
+        <span class="word gsap-hidden">projects</span>
+        <span class="word gsap-hidden">with</span>
+        <span class="word gsap-hidden">clarity</span>
+        <span class="word gsap-hidden">and</span>
+        <span class="word gsap-hidden">speed</span>
+      </h1>
+
+      <p class="hero-subtitle gsap-hidden">
+        Flowdeck brings together kanban boards, timelines, automations, and real-time dashboards so your team ships faster.
+      </p>
+
+      <div class="cta-group gsap-hidden">
+        <a href="#" class="btn btn-primary btn-lg">Start Free Trial</a>
+        <a href="#" class="btn btn-secondary btn-lg">
+          <span class="play-icon">&#9654;</span> Watch Demo
+        </a>
+      </div>
+
+      <div class="hero-metrics gsap-hidden">
+        <div class="metric">
+          <strong>10k+</strong> Teams
+        </div>
+        <div class="metric-divider"></div>
+        <div class="metric">
+          <strong>99.9%</strong> Uptime
+        </div>
+        <div class="metric-divider"></div>
+        <div class="metric">
+          <strong>4.9&#9733;</strong> Rating
+        </div>
+      </div>
+    </div>
+
+    <div class="mockup-wrapper gsap-hidden">
+      <KanbanMockup />
+    </div>
+  </div>
+</section>
+
+<style>
+  #hero {
+    text-align: center;
+    overflow: hidden;
+  }
+
+  .hero-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 24px;
+    margin-bottom: 56px;
+  }
+
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    font-family: var(--font-heading);
+    font-size: var(--text-sm);
+    font-weight: 600;
+    color: var(--color-accent);
+    background: var(--color-accent-light);
+    padding: 6px 16px;
+    border-radius: 100px;
+    letter-spacing: 0.02em;
+  }
+
+  .hero-title {
+    font-size: var(--text-5xl);
+    font-weight: 800;
+    color: var(--color-text);
+    line-height: 1.1;
+    max-width: 720px;
+  }
+
+  .hero-title .word {
+    display: inline-block;
+    margin-right: 0.25em;
+  }
+
+  .hero-title .word:last-child {
+    margin-right: 0;
+  }
+
+  .hero-subtitle {
+    font-size: var(--text-lg);
+    color: var(--color-text-secondary);
+    max-width: 600px;
+    line-height: 1.6;
+  }
+
+  .cta-group {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+    justify-content: center;
+    margin-top: 8px;
+  }
+
+  .play-icon {
+    font-size: 0.75em;
+  }
+
+  .hero-metrics {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    margin-top: 16px;
+  }
+
+  .metric {
+    font-size: var(--text-sm);
+    color: var(--color-text-secondary);
+  }
+
+  .metric strong {
+    color: var(--color-text);
+    font-weight: 700;
+  }
+
+  .metric-divider {
+    width: 1px;
+    height: 20px;
+    background: var(--color-border);
+  }
+
+  .mockup-wrapper {
+    max-width: 960px;
+    margin: 0 auto;
+  }
+
+  @media (max-width: 768px) {
+    .hero-content {
+      gap: 20px;
+      margin-bottom: 40px;
+    }
+
+    .hero-title {
+      max-width: 100%;
+    }
+
+    .hero-subtitle {
+      max-width: 100%;
+    }
+
+    .cta-group {
+      flex-direction: column;
+      width: 100%;
+    }
+
+    .cta-group .btn {
+      width: 100%;
+    }
+
+    .hero-metrics {
+      gap: 16px;
+    }
+  }
+</style>
+
+<script>
+  import gsap from 'gsap';
+  import { ScrollTrigger } from 'gsap/ScrollTrigger';
+  gsap.registerPlugin(ScrollTrigger);
+
+  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!prefersReducedMotion) {
+    // Set initial hidden states
+    gsap.set('.hero-badge, .hero-subtitle, .cta-group, .hero-metrics', { opacity: 0, y: 20 });
+    gsap.set('.hero-title .word', { opacity: 0, y: 30 });
+    gsap.set('.mockup-wrapper', { opacity: 0, y: 40, scale: 0.95 });
+
+    const tl = gsap.timeline({ delay: 0.2 });
+
+    tl.to('.hero-badge', { y: 0, opacity: 1, duration: 0.6 });
+
+    tl.to('.hero-title .word', {
+      y: 0, opacity: 1, duration: 0.5, stagger: 0.08,
+    }, '-=0.3');
+
+    tl.to('.hero-subtitle', { y: 0, opacity: 1, duration: 0.6 }, '-=0.3');
+    tl.to('.cta-group', { y: 0, opacity: 1, duration: 0.6 }, '-=0.4');
+    tl.to('.hero-metrics', { y: 0, opacity: 1, duration: 0.6 }, '-=0.4');
+
+    tl.to('.mockup-wrapper', {
+      scale: 1, y: 0, opacity: 1, duration: 1, ease: 'power2.out',
+    }, '-=0.3');
+  }
+</script>

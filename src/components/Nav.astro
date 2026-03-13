@@ -1,0 +1,261 @@
+---
+---
+
+<!-- Demo Banner -->
+<div class="demo-banner">
+  <p>This is a demo project — Built by <a href="https://me.yupa.dev" target="_blank" rel="noopener noreferrer">Yupa</a></p>
+</div>
+
+<!-- Navigation -->
+<header class="nav-header" aria-label="Main navigation">
+  <nav class="nav-container">
+    <!-- Logo -->
+    <a href="/" class="nav-logo" aria-label="Flowdeck home">
+      <span class="logo-icon" aria-hidden="true">
+        <span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span>
+      </span>
+      <span class="logo-text">Flowdeck</span>
+    </a>
+
+    <!-- Mobile hamburger (CSS checkbox hack) -->
+    <input type="checkbox" id="nav-toggle" class="nav-toggle-checkbox" aria-label="Toggle navigation menu" />
+    <label for="nav-toggle" class="nav-toggle-label" aria-label="Open menu">
+      <span class="hamburger" aria-hidden="true"></span>
+    </label>
+
+    <!-- Nav links -->
+    <div class="nav-links">
+      <a href="#features" class="nav-link">Features</a>
+      <a href="#pricing" class="nav-link">Pricing</a>
+      <a href="#testimonials" class="nav-link">Testimonials</a>
+      <a href="#pricing" class="btn btn-primary nav-cta">Get Started</a>
+    </div>
+  </nav>
+</header>
+
+<style>
+  /* Demo Banner */
+  .demo-banner {
+    background-color: var(--color-accent);
+    color: var(--color-white);
+    text-align: center;
+    padding: 0.4rem 1rem;
+    font-size: 0.8rem;
+    position: sticky;
+    top: 0;
+    z-index: 101;
+  }
+
+  .demo-banner p {
+    margin: 0;
+  }
+
+  .demo-banner a {
+    color: var(--color-white);
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+
+  .demo-banner a:hover {
+    opacity: 0.85;
+  }
+
+  /* Nav Header */
+  .nav-header {
+    position: sticky;
+    top: 1.6rem; /* account for demo banner height */
+    z-index: 100;
+    background-color: transparent;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid transparent;
+    transition: background-color 0.3s ease, border-color 0.3s ease;
+  }
+
+  .nav-header.scrolled {
+    background-color: rgba(255, 255, 255, 0.95);
+    border-bottom-color: var(--color-border);
+  }
+
+  /* Nav Container */
+  .nav-container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0.75rem 1.5rem;
+  }
+
+  /* Logo */
+  .nav-logo {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    text-decoration: none;
+    color: var(--color-text);
+    font-family: var(--font-heading);
+    font-weight: 700;
+    font-size: 1.25rem;
+  }
+
+  .logo-icon {
+    display: grid;
+    grid-template-columns: repeat(2, 6px);
+    gap: 3px;
+  }
+
+  .logo-icon .dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background-color: var(--color-accent);
+  }
+
+  .logo-text {
+    letter-spacing: -0.02em;
+  }
+
+  /* Hamburger checkbox hack */
+  .nav-toggle-checkbox {
+    display: none;
+  }
+
+  .nav-toggle-label {
+    display: none;
+    cursor: pointer;
+    padding: 0.5rem;
+  }
+
+  .hamburger,
+  .hamburger::before,
+  .hamburger::after {
+    display: block;
+    width: 22px;
+    height: 2px;
+    background-color: var(--color-text);
+    border-radius: 2px;
+    position: relative;
+    transition: transform 0.3s ease, opacity 0.3s ease;
+  }
+
+  .hamburger::before,
+  .hamburger::after {
+    content: "";
+    position: absolute;
+    left: 0;
+  }
+
+  .hamburger::before {
+    top: -7px;
+  }
+
+  .hamburger::after {
+    top: 7px;
+  }
+
+  /* Animate hamburger to X when checked */
+  .nav-toggle-checkbox:checked + .nav-toggle-label .hamburger {
+    background-color: transparent;
+  }
+
+  .nav-toggle-checkbox:checked + .nav-toggle-label .hamburger::before {
+    top: 0;
+    transform: rotate(45deg);
+  }
+
+  .nav-toggle-checkbox:checked + .nav-toggle-label .hamburger::after {
+    top: 0;
+    transform: rotate(-45deg);
+  }
+
+  /* Nav Links */
+  .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+  }
+
+  .nav-link {
+    text-decoration: none;
+    color: var(--color-text);
+    font-size: 0.95rem;
+    font-weight: 500;
+    transition: color 0.2s ease;
+  }
+
+  .nav-link:hover {
+    color: var(--color-accent);
+  }
+
+  /* CTA Button */
+  .nav-cta {
+    font-size: 0.9rem;
+    padding: 0.5rem 1.25rem;
+    border-radius: var(--radius-sm);
+    text-decoration: none;
+    white-space: nowrap;
+  }
+
+  /* Mobile Styles */
+  @media (max-width: 768px) {
+    .nav-toggle-label {
+      display: flex;
+      align-items: center;
+    }
+
+    .nav-links {
+      display: none;
+      position: absolute;
+      top: 100%;
+      left: 0;
+      right: 0;
+      flex-direction: column;
+      gap: 0;
+      background-color: rgba(255, 255, 255, 0.98);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--color-border);
+      padding: 1rem 1.5rem;
+    }
+
+    .nav-toggle-checkbox:checked ~ .nav-links {
+      display: flex;
+    }
+
+    .nav-link {
+      padding: 0.75rem 0;
+      width: 100%;
+      border-bottom: 1px solid var(--color-border);
+    }
+
+    .nav-link:last-of-type {
+      border-bottom: none;
+    }
+
+    .nav-cta {
+      margin-top: 0.75rem;
+      text-align: center;
+      width: 100%;
+      display: block;
+    }
+
+    .nav-container {
+      position: relative;
+    }
+  }
+</style>
+
+<script>
+  const navHeader = document.querySelector('.nav-header');
+  if (navHeader) {
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 50) {
+        navHeader.classList.add('scrolled');
+      } else {
+        navHeader.classList.remove('scrolled');
+      }
+    });
+  }
+</script>

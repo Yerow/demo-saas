@@ -1,0 +1,187 @@
+---
+---
+
+<section class="section-padding bento">
+  <div class="container">
+    <div class="bento__header">
+      <p class="section-label">WHY FLOWDECK</p>
+      <h2 class="section-title">Built for teams that move fast</h2>
+      <p class="section-subtitle">Everything you need to plan, track, and ship — without the bloat.</p>
+    </div>
+
+    <div class="bento__grid">
+      <!-- Card 1: 10x faster (spans 2 rows) -->
+      <div class="bento__card bento__card--tall gsap-hidden">
+        <div class="bento__accent-value">10x</div>
+        <h3 class="bento__card-title">10x faster</h3>
+        <p class="bento__card-desc">Ship features 10x faster with automated workflows and smart task routing.</p>
+      </div>
+
+      <!-- Card 2: 2-minute setup -->
+      <div class="bento__card gsap-hidden">
+        <div class="bento__accent-value">2 min</div>
+        <h3 class="bento__card-title">2-minute setup</h3>
+        <p class="bento__card-desc">Import from Jira, Trello, or Asana. Your team is productive in minutes, not weeks.</p>
+      </div>
+
+      <!-- Card 3: 99.9% uptime -->
+      <div class="bento__card gsap-hidden">
+        <div class="bento__accent-value">99.9%</div>
+        <h3 class="bento__card-title">99.9% uptime</h3>
+        <p class="bento__card-desc">Enterprise-grade reliability backed by our SLA guarantee.</p>
+      </div>
+
+      <!-- Card 4: SOC 2 Certified -->
+      <div class="bento__card gsap-hidden">
+        <div class="bento__accent-icon">
+          <svg width="48" height="48" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M24 4L6 12v12c0 11.1 7.7 21.5 18 24 10.3-2.5 18-12.9 18-24V12L24 4z" fill="currentColor" opacity="0.15"/>
+            <path d="M24 4L6 12v12c0 11.1 7.7 21.5 18 24 10.3-2.5 18-12.9 18-24V12L24 4z" stroke="currentColor" stroke-width="2.5" fill="none"/>
+            <path d="M16 24l5.5 5.5L32 19" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+          </svg>
+        </div>
+        <h3 class="bento__card-title">SOC 2 Certified</h3>
+        <p class="bento__card-desc">Your data is encrypted at rest and in transit. Full audit trail included.</p>
+      </div>
+
+      <!-- Card 5: Open API -->
+      <div class="bento__card gsap-hidden">
+        <div class="bento__accent-code">{ }</div>
+        <h3 class="bento__card-title">Open API</h3>
+        <p class="bento__card-desc">RESTful API with webhooks. Build custom integrations in hours.</p>
+      </div>
+
+      <!-- Card 6: Free migration -->
+      <div class="bento__card gsap-hidden">
+        <div class="bento__accent-icon">
+          <svg width="48" height="48" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="4" y="14" width="16" height="20" rx="3" stroke="currentColor" stroke-width="2.5" fill="currentColor" opacity="0.15"/>
+            <rect x="28" y="14" width="16" height="20" rx="3" stroke="currentColor" stroke-width="2.5" fill="none"/>
+            <path d="M20 24h8m0 0l-3-3m3 3l-3 3" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <h3 class="bento__card-title">Free migration</h3>
+        <p class="bento__card-desc">We handle the migration for you. Zero data loss, zero downtime guaranteed.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .bento__header {
+    text-align: center;
+    margin-bottom: 56px;
+  }
+
+  .bento__header .section-subtitle {
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .bento__grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    grid-template-rows: auto auto;
+    gap: 20px;
+  }
+
+  .bento__card {
+    background: var(--color-white);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    padding: 32px;
+    transition: box-shadow var(--transition-base);
+    display: flex;
+    flex-direction: column;
+  }
+
+  .bento__card:hover {
+    box-shadow: var(--shadow-lg);
+  }
+
+  .bento__card--tall {
+    grid-row: span 2;
+    justify-content: center;
+  }
+
+  .bento__accent-value {
+    font-family: var(--font-heading);
+    font-size: var(--text-5xl);
+    font-weight: 800;
+    color: var(--color-accent);
+    line-height: 1;
+    margin-bottom: 16px;
+    letter-spacing: -0.03em;
+  }
+
+  .bento__card--tall .bento__accent-value {
+    font-size: clamp(4rem, 3rem + 4vw, 6rem);
+    margin-bottom: 24px;
+  }
+
+  .bento__accent-icon {
+    color: var(--color-accent);
+    margin-bottom: 16px;
+    line-height: 1;
+  }
+
+  .bento__accent-code {
+    font-family: 'SF Mono', 'Fira Code', 'Courier New', monospace;
+    font-size: var(--text-5xl);
+    font-weight: 700;
+    color: var(--color-accent);
+    line-height: 1;
+    margin-bottom: 16px;
+    letter-spacing: 0.05em;
+  }
+
+  .bento__card-title {
+    font-family: var(--font-heading);
+    font-size: var(--text-xl);
+    font-weight: 700;
+    color: var(--color-text);
+    margin-bottom: 8px;
+  }
+
+  .bento__card-desc {
+    font-size: var(--text-base);
+    color: var(--color-text-secondary);
+    line-height: 1.6;
+  }
+
+  @media (max-width: 768px) {
+    .bento__grid {
+      grid-template-columns: 1fr;
+      grid-template-rows: auto;
+    }
+
+    .bento__card--tall {
+      grid-row: span 1;
+    }
+  }
+</style>
+
+<script>
+  import gsap from 'gsap';
+  import { ScrollTrigger } from 'gsap/ScrollTrigger';
+  gsap.registerPlugin(ScrollTrigger);
+
+  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!prefersReducedMotion) {
+    const cards = document.querySelectorAll('.bento__card.gsap-hidden');
+    gsap.set(cards, { opacity: 0, y: 40 });
+    ScrollTrigger.batch(cards, {
+      onEnter: (batch) => {
+        gsap.to(batch, {
+          y: 0,
+          opacity: 1,
+          duration: 0.8,
+          ease: 'power2.out',
+          stagger: 0.12,
+        });
+      },
+      start: 'top 85%',
+      once: true,
+    });
+  }
+</script>

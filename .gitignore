@@ -1,0 +1,7 @@
+node_modules/
+dist/
+.astro/
+.DS_Store
+CLAUDE.md
+CLAUDE-CODE-PROMPT_landig-page-saas.md
+tasks/

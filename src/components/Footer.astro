@@ -1,0 +1,162 @@
+---
+---
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <!-- Brand -->
+      <div class="footer-col footer-col--brand">
+        <span class="footer-logo">Flowdeck</span>
+        <p class="footer-tagline">Project management, reimagined.</p>
+        <p class="footer-copy">&copy; 2026 Flowdeck. All rights reserved.</p>
+        <a href="https://me.yupa.dev" class="footer-demo-link" target="_blank" rel="noopener noreferrer">A demo by Yupa</a>
+      </div>
+
+      <!-- Product -->
+      <div class="footer-col">
+        <h4 class="footer-col__title">Product</h4>
+        <ul class="footer-col__links">
+          <li><a href="#">Features</a></li>
+          <li><a href="#">Pricing</a></li>
+          <li><a href="#">Integrations</a></li>
+          <li><a href="#">Changelog</a></li>
+          <li><a href="#">Roadmap</a></li>
+        </ul>
+      </div>
+
+      <!-- Company -->
+      <div class="footer-col">
+        <h4 class="footer-col__title">Company</h4>
+        <ul class="footer-col__links">
+          <li><a href="#">About</a></li>
+          <li><a href="#">Blog</a></li>
+          <li><a href="#">Careers</a></li>
+          <li><a href="#">Press</a></li>
+        </ul>
+      </div>
+
+      <!-- Legal -->
+      <div class="footer-col">
+        <h4 class="footer-col__title">Legal</h4>
+        <ul class="footer-col__links">
+          <li><a href="#">Privacy Policy</a></li>
+          <li><a href="#">Terms of Service</a></li>
+          <li><a href="#">Cookie Policy</a></li>
+          <li><a href="#">Security</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .footer {
+    background: var(--color-bg-secondary);
+    border-top: 1px solid var(--color-border);
+    padding: 80px 0;
+  }
+
+  .footer-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 48px;
+  }
+
+  .footer-logo {
+    font-family: var(--font-heading);
+    font-size: var(--text-xl);
+    font-weight: 800;
+    color: var(--color-text);
+    display: block;
+    margin-bottom: 12px;
+  }
+
+  .footer-tagline {
+    font-size: var(--text-sm);
+    color: var(--color-text-secondary);
+    line-height: 1.6;
+    margin-bottom: 16px;
+  }
+
+  .footer-copy {
+    font-size: var(--text-xs);
+    color: var(--color-text-tertiary);
+    margin-bottom: 8px;
+  }
+
+  .footer-demo-link {
+    font-size: var(--text-xs);
+    color: var(--color-text-tertiary);
+    transition: color var(--transition-fast);
+  }
+
+  .footer-demo-link:hover {
+    color: var(--color-accent);
+  }
+
+  .footer-col__title {
+    font-family: var(--font-heading);
+    font-size: var(--text-sm);
+    font-weight: 700;
+    color: var(--color-text);
+    margin-bottom: 20px;
+  }
+
+  .footer-col__links {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .footer-col__links a {
+    font-size: var(--text-sm);
+    color: var(--color-text-secondary);
+    transition: color var(--transition-fast);
+  }
+
+  .footer-col__links a:hover {
+    color: var(--color-accent);
+  }
+
+  @media (max-width: 768px) {
+    .footer-grid {
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+    }
+
+    .footer-col--brand {
+      grid-column: 1 / -1;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .footer-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
+
+<script>
+  import gsap from 'gsap';
+  import { ScrollTrigger } from 'gsap/ScrollTrigger';
+  gsap.registerPlugin(ScrollTrigger);
+
+  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!prefersReducedMotion) {
+    const footer = document.querySelector('.footer');
+    if (footer) {
+      const grid = footer.querySelector('.footer-grid');
+      gsap.set(grid, { opacity: 0, y: 20 });
+      gsap.to(grid, {
+        y: 0,
+        opacity: 1,
+        duration: 0.6,
+        ease: 'power2.out',
+        scrollTrigger: {
+          trigger: footer,
+          start: 'top 90%',
+        },
+      });
+    }
+  }
+</script>
